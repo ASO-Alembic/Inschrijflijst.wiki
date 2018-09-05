@@ -17,6 +17,12 @@ The application is built around the MVC (or, as Django calls it, MTV) pattern. T
 
 ## Views
 
+_Note:_ Django calls controllers views.
+
+### BetterView and ResourceView
+
+Most views in this application are RESTful class-based views. This is implemented by the (generic) ResourceView class, which inherits from BetterView, which is a customised and better, RESTful, class-based view class. ResourceView is basically a wrapper around BetterView for views that directly correspond to a model. ResourceView also comes with ResourceRouter, a class that automatically generates URLConf patterns for ResourceViews.
+
 ## Forms
 
 ## Routing
