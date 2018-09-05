@@ -23,6 +23,13 @@ _Note:_ Django calls controllers views.
 
 Most views in this application are RESTful class-based views. This is implemented by the (generic) ResourceView class, which inherits from BetterView, which is a customised and better, RESTful, class-based view class. ResourceView is basically a wrapper around BetterView for views that directly correspond to a model. ResourceView also comes with ResourceRouter, a class that automatically generates URLConf patterns for ResourceViews.
 
+- **EventView** lists, shows, edits, and creates **Events**. It is a lean view, with most of the code responsible for processing forms residing in the, well, Forms. One exception is ``show()``, which contains some logic for determining whether to display the registration form on the deadline of the Event and the registration status.
+- **CommitteeView** is a very small, read-only view for listing and showing **Committees** the user chairs.
+- **RegistrationView** is a rather large ResourceView that deals with listing, editing, and creating **Registrations** (showing **Registrations** is dealt with inside ``EventView::show()``).
+  - ``index()`` does not render a template but is rather used to export a table of Registrations. Currently the only format implemented is CSV.
+  - ``store()`` at the top level contains code to store new Registrations submitted in various ways ('roles'), hence the if/elif chain.
+    - ``cm-committee`` refers to the bulk registration of all members of a Committee by the chairman of that Committee. The chairman can do this via the Event page. The function enrolls all members of the Committee via ``committee.enroll``, a function of the Committee model that handles this.
+
 ## Forms
 
 ## Routing
