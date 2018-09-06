@@ -41,6 +41,10 @@ Most views in this application are RESTful class-based views. This is implemente
 
 ## Forms
 
+Barring some exceptions, Django Forms are used to render HTML forms as well as process the POSTed data. They map closely to the form fields and are also responsible for any required data processing and validation. Where possible, if the form also closely maps to a model, a ModelForm is employed.
+
+
+
 ## Routing
 
 ## External connections
