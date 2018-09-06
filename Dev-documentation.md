@@ -35,7 +35,9 @@ Most views in this application are RESTful class-based views. This is implemente
   - ``update()`` handles processing the POSTed form described above, or forms POSTed by users themselves updating their registration from the Event page.
   - ``create()`` handles showing the form for bulk registration by chairmen.
 - **StatsView** is a view providing an API for statistics used to be used to create graphs on the front-end. Currently it contains only one function that runs a custom SQL query that retrieves the number of registrations per day for an Event from the database and returns the result in JSON.
-
+- **AdminView** is a view that handles the Settings page. It also contains functions for operations that can be executed on this page, such as the Google Calender integration and forcing an LDAP sync.
+- **CalenderView** is a tiny view that only shows a page with the (linked) Google Calender embedded.
+- **MailView** is a view containing two functions: one for showing the Mass Mail page, and the other for processing the POSTed form on this page and sending the email.
 
 ## Forms
 
