@@ -29,7 +29,13 @@ Most views in this application are RESTful class-based views. This is implemente
   - ``index()`` does not render a template but is rather used to export a table of Registrations. Currently the only format implemented is CSV.
   - ``store()`` at the top level contains code to store new Registrations submitted in various ways ('roles'), hence the if/elif chain.
     - ``cm-committee`` refers to the bulk registration of all members of a Committee by the chairman of that Committee. The chairman can do this via the Event page. The function enrolls all members of the Committee via ``committee::enroll()``, a function of the Committee model that handles this.
-    - ``cm-admin`` refers to the bulk registration of (unrelated) members by the chairman of the Committee that owns the Event. The chairman can do this via the create Registrations page (accessible via the edit Event page).
+    - ``cm-admin`` refers to the bulk registration of (unrelated) users by the chairman of the Committee that owns the Event. The chairman can do this via the create Registrations page (accessible via the edit Event page).
+    - ``user`` refers to normal registration (from the Event page) of users by themselves. 
+  - ``edit()`` handles showing the edit Registration page for chairmen.
+  - ``update()`` handles processing the POSTed form described above, or forms POSTed by users themselves updating their registration from the Event page.
+  - ``create()`` handles showing the form for bulk registration by chairmen.
+- **StatsView** is a view providing an API for statistics used to be used to create graphs on the front-end. Currently it contains only one function that runs a custom SQL query that retrieves the number of registrations per day for an Event from the database and returns the result in JSON.
+
 
 ## Forms
 
