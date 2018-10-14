@@ -13,7 +13,7 @@ The application is built around the MVC (or, as Django calls it, MTV) pattern. T
 - The central concept is an **Event** ("inschrijflijst"). An Event is an activity by the study association that people should be able to enroll for. Events are associated by a certain Committee, which is 'owner' of that event.
 - **Committees** can be viewed as user groups. Every Event is associated with the Committee that 'owns' it. Every Committee has exactly one chairman, which is the 'admin' for that Committee and is able to create and edit Events in the name of that Committee. Committees can also have multiple normal members, the purpose of which will be explained later.
 - A **Registration** is a relation between a User and an Event. It records the enrolment of a certain User in an Event, including the relevant dates and extra information (explained later).
-- Of course there is a **User** model, which speaks for itself.
+- Of course there is a **User** model, which speaks for itself. However, the default Django user model is swapped with a custom one because of the need of extra fields (`last_seen_at` and a mandatory email field).
 
 ## Views
 
@@ -43,7 +43,9 @@ Most views in this application are RESTful class-based views. This is implemente
 
 Barring some exceptions, Django Forms are used to render HTML forms as well as process the POSTed data. They map closely to the form fields and are also responsible for any required data processing and validation. Where possible, if the form also closely maps to a model, a ModelForm is employed.
 
-
+- **EventForm **is a ModelForm. `save()` is overridden for two reasons: inserting the event into the calendar and enrolling the Event's committee's members during creation.
+- **MassMailForm** is a tiny form for sending mass mails.
+- **RegistrationForm** is the form shown on an Event's page. It is an form that cannot be implemented as a Django ModelForm because it does not map *directly* to its model, yet it uses some custom logic to accomplish more of less the same thing by overriding `__init__()` and `save()`. You can pass an `instance` to `__init__()` and it will behave in the same way as a ModelForm would, loading the instance's fields in to the form's initial fields.
 
 ## Routing
 
