@@ -63,6 +63,8 @@ The **LDAPService** is a class for automatically importing (and syncing) committ
 
 ### Google Calendar
 
+Inschrijflijst contains a service for handling a connection to Google's Calendar API (**GoogleCalendarService**). This is for two reasons: embedding a calendar, and inserting events into this calendar.
 
+The GoogleCalendarService uses the **FlowService** which is a custom wrapper around Google's OAuth2 library. FlowService just encapsulates this OAuth interaction in a self-contained class which makes it nicer to deal with from GoogleCalendarService.
 
 ## Mailing
