@@ -55,7 +55,14 @@ URL patterns are defined in `urls.py`. Routes to views based on ResourceView are
 ## External connections
 
 ### LDAP
+Inschrijflijst connects to LDAP for importing users and committees. This consists of two mechanisms: user synchronisation through the Django plugin `django_auth_ldap` and a custom class **LDAPService** that syncs application-specific attributes (committees and user-committee relations) using `pyldap` directly.
+
+`django_auth_ldap` is setup in `settings_local.py`. It only needs to know the server address and credentials to connect to the LDAP server, a LDAP path to search, and which LDAP attributes to map to which user fields. That's all, and with that LDAP is used as a secondary authentication backend. This means that if an user tries to login that doesn't exist in the database yet, it will be queried and authenticated through LDAP and inserted into the database. Additionally, on every login the attributes will be synced from LDAP so that email addresses get updated automatically.
+
+The **LDAPService** is a class for automatically importing (and syncing) committees and their members and chairman from LDAP. Naturally, this is a application- and directory service- specific matter.
 
 ### Google Calendar
+
+
 
 ## Mailing
