@@ -1,4 +1,4 @@
-Inschrijflijst is a web app written in Django for the enrolment in activities for study association C.T.S.G. Alembic. This document documents the aims of the project, rough structure of the application and setup of the code.
+Inschrijflijst is a web app for the enrolment in activities for study association C.T.S.G. Alembic. This document documents the aims of the project, rough structure of the application and setup of the code.
 
 Inschrijflijst aims to implement the following main features:
 
@@ -6,9 +6,19 @@ Inschrijflijst aims to implement the following main features:
 - Registration by users for these events
 - Publicly visible overview of these events by all people, including event info, enrolled people
 
-The application is built around the MVC (or, as Django calls it, MTV) pattern. The models and relations between them are as follows:
+# Frontend
+
+The frontend makes use of Bootstrap (v3) and jQuery. It is made to be mobile-friendly. Additionally, three Bootstrap plugins are used for specialised inputs: `bootstrap-toggle`, `bootstrap-datetimepicker`, and `bootstrap-tagsinput`. For charts, ChartJS is used and Summernote is used for a WYSIWYG editor.
+
+Here and there, small JS snippets, employing jQuery, are used for dynamic forms.
+
+# Backend
+
+The backend is written in Python with the Django framework.
 
 ## Models
+
+The application is built around the MVC (or, as Django calls it, MTV) pattern. The models and relations between them are as follows:
 
 - The central concept is an **Event** ("inschrijflijst"). An Event is an activity by the study association that people should be able to enroll for. Events are associated by a certain Committee, which is 'owner' of that event.
 - **Committees** can be viewed as user groups. Every Event is associated with the Committee that 'owns' it. Every Committee has exactly one chairman, which is the 'admin' for that Committee and is able to create and edit Events in the name of that Committee. Committees can also have multiple normal members, the purpose of which will be explained later.
