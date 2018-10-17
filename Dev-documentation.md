@@ -25,6 +25,17 @@ The application is built around the MVC (or, as Django calls it, MTV) pattern. T
 - A **Registration** is a relation between a User and an Event. It records the enrolment of a certain User in an Event, including the relevant dates and extra information (explained later).
 - Of course there is a **User** model, which speaks for itself. However, the default Django user model is swapped with a custom one because of the need of extra fields (`last_seen_at` and a mandatory email field).
 
+### Remark on note fields
+
+An Event can contain a so-called *note field*. This is an field which meaning is arbitrary and can be set by the creator of the Event. It can be used to record extra information to a registration, such as team names or dietary needs. This can also be a multiple-choice field. The behaviour of this field is controlled by as many as four fields in the Event model:
+
+- `note_field`: Title/description of the field
+- `note_field_options`: Available options, in the case of a multiple-choice field. When this is empty, the note field will be open (a simple CharField). `note_field_options` is using a custom-written Django field to store a list of strings (which are the options) as a comma-separated string in the database. This can be found in `lib/CommaSeparatedStringsField.py`.
+- `note_field_required`: Determines whether the note field is required to fill in.
+- `note_field_public`: Determines whether the answers to the fields are visible to everyone on the Event page.
+
+The actual answer to the note field is recorded in `Registration.note`.
+
 ## Views
 
 _Note:_ Django calls controllers views.
@@ -78,3 +89,14 @@ Inschrijflijst contains a service for handling a connection to Google's Calendar
 The GoogleCalendarService uses the **FlowService** which is a custom wrapper around Google's OAuth2 library. FlowService just encapsulates this OAuth interaction in a self-contained class which makes it nicer to deal with from GoogleCalendarService.
 
 ## Mailing
+
+Inschrijflijst sends email messages to users in a couple of cases:
+
+- When someone is enrolled by someone else to an Event.
+- When the organisers of an Event use the Mass Mail feature to contact the participants of the Event.
+
+Email is handled by the **Mail** and **Mailer** classes, the first being an abstract class for an email message, and the second the class that actually sends Mails. Mailer is a simple wrapper that calls **Django Post Office** for queueing email messages in later versions of Inschrijflijst. The main advantage of **Django Post Office** is that messages are sent asynchronously. First of all this avoids problems with rate limits of the SMTP server when many messages are sent at once, and secondly this is better because the user sending the emails does not have to wait for them to be sent before getting a reply from the server.
+
+## I18n
+
+The interface is completely translated in English and Dutch. This is done through the ubiquitous GNU Gettext system which is supported by Django.
