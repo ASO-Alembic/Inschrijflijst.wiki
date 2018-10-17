@@ -29,7 +29,7 @@ The application is built around the MVC (or, as Django calls it, MTV) pattern. T
 
 An Event can contain a so-called *note field*. This is an field which meaning is arbitrary and can be set by the creator of the Event. It can be used to record extra information to a registration, such as team names or dietary needs. This can also be a multiple-choice field. The behaviour of this field is controlled by as many as four fields in the Event model:
 
-- `note_field`: Title/description of the field
+- `note_field`: Title/description of the field. When this is empty, the field is not used.
 - `note_field_options`: Available options, in the case of a multiple-choice field. When this is empty, the note field will be open (a simple CharField). `note_field_options` is using a custom-written Django field to store a list of strings (which are the options) as a comma-separated string in the database. This can be found in `lib/CommaSeparatedStringsField.py`.
 - `note_field_required`: Determines whether the note field is required to fill in.
 - `note_field_public`: Determines whether the answers to the fields are visible to everyone on the Event page.
